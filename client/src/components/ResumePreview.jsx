@@ -21,39 +21,69 @@ const ResumePreview = ({data, template, accentColor, classes = ""}) => {
     }
 
   return (
-    <div className='w-full bg-gray-100'>
-      <div id="resume-preview" className={"border border-gray-200 print:shadow-none print:border-none " + classes}>
+    <div className='w-full bg-gray-100 print:bg-white'>
+      <div id="resume-preview" className={"w-full max-w-full border border-gray-200 print:shadow-none print:border-none " + classes}>
         {renderTemplate()}
       </div>
 
-      <style jsx>
+      <style>
         {`
+        #resume-preview {
+          max-width: 100%;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+        #resume-preview *,
+        #resume-preview *::before,
+        #resume-preview *::after {
+          min-width: 0;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+        #resume-preview svg {
+          flex-shrink: 0;
+        }
         @page {
-          size: letter;
-          margin: 0;
+          size: A4;
+          margin: 12mm;
         }
         @media print {
           html, body {
-            width: 8.5in;
-            height: 11in;
-            overflow: hidden; 
-          }
-          body * {
-            visibility: hidden;
-          }
-          #resume-preview, #resume-preview * {
-            visibility: visible;
+            width: auto;
+            height: auto;
+            min-height: 0;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            background: #ffffff !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
           }
           #resume-preview {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: auto;
-            margin: 0;
-            padding: 0;
+            position: static !important;
+            width: 100% !important;
+            max-width: none !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
             box-shadow: none !important;
             border: none !important;
+            background: #ffffff !important;
+          }
+          #resume-preview > div {
+            max-width: none !important;
+            width: 100% !important;
+          }
+          #resume-preview h1,
+          #resume-preview h2,
+          #resume-preview h3 {
+            break-after: avoid;
+            page-break-after: avoid;
+          }
+          #resume-preview .resume-entry {
+            break-inside: avoid;
+            page-break-inside: avoid;
           }
         }
         `}

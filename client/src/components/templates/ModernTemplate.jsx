@@ -72,14 +72,14 @@ const ModernTemplate = ({ data, accentColor }) => {
 
 						<div className="space-y-6">
 							{data.experience.map((exp, index) => (
-								<div key={index} className="relative pl-6 border-l border-gray-200">
+								<div key={index} className="relative pl-6 border-l border-gray-200 resume-entry">
 
-									<div className="flex justify-between items-start mb-2">
+									<div className="flex flex-wrap justify-between items-start gap-2 mb-2">
 										<div>
 											<h3 className="text-xl font-medium text-gray-900">{exp.position}</h3>
 											<p className="font-medium" style={{ color: accentColor }}>{exp.company}</p>
 										</div>
-										<div className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded">
+										<div className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded shrink-0">
 											{formatDate(exp.start_date)} - {exp.is_current ? "Present" : formatDate(exp.end_date)}
 										</div>
 									</div>
@@ -103,7 +103,7 @@ const ModernTemplate = ({ data, accentColor }) => {
 
 						<div className="space-y-6">
 							{data.project.map((p, index) => (
-								<div key={index} className="relative pl-6 border-l border-gray-200" style={{borderLeftColor: accentColor}}>
+								<div key={index} className="relative pl-6 border-l border-gray-200 resume-entry" style={{borderLeftColor: accentColor}}>
 
 
 									<div className="flex justify-between items-start">
@@ -132,7 +132,7 @@ const ModernTemplate = ({ data, accentColor }) => {
 
 							<div className="space-y-4">
 								{data.education.map((edu, index) => (
-									<div key={index}>
+									<div key={index} className="resume-entry">
 										<h3 className="font-semibold text-gray-900">
 											{edu.degree} {edu.field && `in ${edu.field}`}
 										</h3>

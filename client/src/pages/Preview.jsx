@@ -27,8 +27,8 @@ const Preview = () => {
     loadResume()
   },[])
   return resumeData ? (
-    <div className='bg-slate-100'>
-      <div className='max-w-3xl mx-auto py-10'>
+    <div className='bg-slate-100 print:bg-white'>
+      <div className='max-w-3xl mx-auto py-10 print:max-w-none print:py-0'>
         <ResumePreview data={resumeData} template={resumeData.template} accentColor={resumeData.accent_color} classes='py-4 bg-white'/>
       </div>
     </div>

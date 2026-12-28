@@ -45,12 +45,69 @@ const Dashboard = () => {
    }
   }
 
+  const MAX_PDF_SIZE_BYTES = 5 * 1024 * 1024
+
+  const validatePdfFile = (file) => {
+    if (!file) {
+      return 'Please select a PDF resume file.'
+    }
+    const isPdfExtension = file.name?.toLowerCase().endsWith('.pdf')
+    const hasInvalidMime = file.type && file.type !== 'application/pdf'
+    if (!isPdfExtension || hasInvalidMime) {
+      return 'Only PDF files are supported.'
+    }
+    if (file.size === 0) {
+      return 'The selected PDF file is empty.'
+    }
+    if (file.size > MAX_PDF_SIZE_BYTES) {
+      return 'PDF file size must be 5 MB or less.'
+    }
+    return null
+  }
+
+  const handleResumeFileChange = (event) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const validationError = validatePdfFile(file)
+    if (validationError) {
+      toast.error(validationError)
+      setResume(null)
+      event.target.value = ''
+      return
+    }
+    setResume(file)
+  }
+
   const uploadResume = async (event) => {
     event.preventDefault()
+    const validationError = validatePdfFile(resume)
+    if (validationError) {
+      toast.error(validationError)
+      return
+    }
     setIsLoading(true)
+    let resumeText = ''
     try {
-      const resumeText = await pdfToText(resume)
-      const { data } = await api.post('/api/ai/upload-resume', {title, resumeText}, {headers: { Authorization: token }})
+      resumeText = await pdfToText(resume)
+    } catch (error) {
+      const isPasswordProtected = error?.name === 'PasswordException' || /password/i.test(error?.message || '')
+      toast.error(
+        isPasswordProtected
+          ? 'This PDF is password-protected. Please upload an unlocked PDF.'
+          : 'Could not read this PDF file. It may be corrupted or unsupported.'
+      )
+      setIsLoading(false)
+      return
+    }
+
+    if (typeof resumeText !== 'string' || !resumeText.trim()) {
+      toast.error('No text could be extracted from this PDF. Please upload a text-based PDF.')
+      setIsLoading(false)
+      return
+    }
+
+    try {
+      const { data } = await api.post('/api/ai/upload-resume', {title, resumeText: resumeText.trim()}, {headers: { Authorization: token }})
       setTitle('')
       setResume(null)
       setShowUploadResume(false)
@@ -164,7 +221,7 @@ const Dashboard = () => {
                       )}
                     </div>
                   </label>
-                  <input type="file" id='resume-input' accept='.pdf' hidden onChange={(e)=> setResume(e.target.files[0])}/>
+                  <input type="file" id='resume-input' accept='.pdf,application/pdf' hidden onChange={handleResumeFileChange}/>
                 </div>
               <button disabled={isLoading} className='w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors flex items-center justify-center gap-2'>
                 {isLoading && <LoaderCircleIcon className='animate-spin size-4 text-white'/>}

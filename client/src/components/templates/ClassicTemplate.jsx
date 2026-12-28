@@ -71,13 +71,13 @@ const ClassicTemplate = ({ data, accentColor }) => {
 
                     <div className="space-y-4">
                         {data.experience.map((exp, index) => (
-                            <div key={index} className="border-l-3 pl-4" style={{ borderColor: accentColor }}>
-                                <div className="flex justify-between items-start mb-2">
+                            <div key={index} className="border-l-3 pl-4 resume-entry" style={{ borderColor: accentColor }}>
+                                <div className="flex flex-wrap justify-between items-start gap-x-4 mb-2">
                                     <div>
                                         <h3 className="font-semibold text-gray-900">{exp.position}</h3>
                                         <p className="text-gray-700 font-medium">{exp.company}</p>
                                     </div>
-                                    <div className="text-right text-sm text-gray-600">
+                                    <div className="text-right text-sm text-gray-600 shrink-0">
                                         <p>{formatDate(exp.start_date)} - {exp.is_current ? "Present" : formatDate(exp.end_date)}</p>
                                     </div>
                                 </div>
@@ -101,7 +101,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
 
                     <ul className="space-y-3 ">
                         {data.project.map((proj, index) => (
-                            <div key={index} className="flex justify-between items-start border-l-3 border-gray-300 pl-6">
+                            <div key={index} className="flex justify-between items-start border-l-3 border-gray-300 pl-6 resume-entry">
                                 <div>
                                     <li className="font-semibold text-gray-800 ">{proj.name}</li>
                                     <p className="text-gray-600">{proj.description}</p>
@@ -121,7 +121,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
 
                     <div className="space-y-3">
                         {data.education.map((edu, index) => (
-                            <div key={index} className="flex justify-between items-start">
+                            <div key={index} className="flex flex-wrap justify-between items-start gap-x-4 resume-entry">
                                 <div>
                                     <h3 className="font-semibold text-gray-900">
                                         {edu.degree} {edu.field && `in ${edu.field}`}
@@ -129,7 +129,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
                                     <p className="text-gray-700">{edu.institution}</p>
                                     {edu.gpa && <p className="text-sm text-gray-600">GPA: {edu.gpa}</p>}
                                 </div>
-                                <div className="text-sm text-gray-600">
+                                <div className="text-sm text-gray-600 shrink-0">
                                     <p>{formatDate(edu.graduation_date)}</p>
                                 </div>
                             </div>
